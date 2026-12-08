@@ -81,6 +81,12 @@ export default gql`
     currency: String!
   }
   
+  type type Wishlist {
+    id: ID!
+    user: User
+    products: [Product]
+  }
+  
   type AdminStats {
     totalUsers: Int!
     totalProducts: Int!
@@ -107,6 +113,7 @@ export default gql`
     adminStats: AdminStats #11
     adminOrders: [Order] #12
     adminProducts: [Product] #13
+    wishlist: Wishlist #14
   }
 
 
@@ -200,8 +207,11 @@ export default gql`
   ): Product
   #19
   deleteProduct(productId: ID!): Boolean
-
+  #20
   deleteProduct(productId: ID!): Boolean
-    
+  #21
+  addToWishlist(productId: ID!): Wishlist
+  #22
+  removeFromWishlist(productId: ID!): Wishlist
     }
 `;
