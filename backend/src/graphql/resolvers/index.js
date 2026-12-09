@@ -12,6 +12,8 @@ import Order from "../../models/Order.js";
 import Review from "../../models/Review.js";
 import Chat from "../../models/Chat.js";
 import Message from "../../models/Message.js";
+import Wishlist from "../models/Wishlist.js";
+import { requireAuth } from "../utils/auth.js";
 import razorpay from "../../config/razorpay.js";
 import { requireAdmin } from "../../utils/authorization.js";
 import { ORDER_STATUS, VALID_TRANSITIONS } from "../../utils/OrderStatus.js";
