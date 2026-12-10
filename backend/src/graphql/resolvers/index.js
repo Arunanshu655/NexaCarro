@@ -179,6 +179,27 @@ export default {
         .populate("user")
         .populate("items.product");
     },
+    //13
+
+wishlist: async (_, __, { user }) => {
+  const currentUser = await requireAuth(user);
+
+  let wishlist = await Wishlist.findOne({
+    user: currentUser._id,
+  });
+
+  if (!wishlist) {
+    wishlist = await Wishlist.create({
+      user: currentUser._id,
+      products: [],
+    });
+  }
+
+  return Wishlist.findById(wishlist._id)
+    .populate("user", "name email")
+    .populate("products");
+},
+
   },
 
 
