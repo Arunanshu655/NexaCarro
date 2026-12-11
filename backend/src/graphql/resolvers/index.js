@@ -735,6 +735,57 @@ wishlist: async (_, __, { user }) => {
 
       return await Product.find().sort({ _id: -1 });
     },
+    //15
+
+addToWishlist: async (_, { productId }, { user }) => {
+  const currentUser = await requireAuth(user);
+
+  const product = await Product.findById(productId);
+
+  if (!product) {
+    throw new Error("Product not found");
+  }
+
+  const wishlist = await Wishlist.findOneAndUpdate(
+    { user: currentUser._id },
+    {
+      $addToSet: { products: productId },
+      $setOnInsert: { user: currentUser._id },
+    },
+    {
+      new: true,
+      upsert: true,
+    }
+  );
+
+  return wishlist
+    .populate("user", "name email")
+    .populate("products");
+},
+
+removeFromWishlist: async (_, { productId }, { user }) => {
+  const currentUser = await requireAuth(user);
+
+  const wishlist = await Wishlist.findOneAndUpdate(
+    { user: currentUser._id },
+    {
+      $pull: { products: productId },
+    },
+    { new: true }
+  );
+
+  if (!wishlist) {
+    return {
+      user: currentUser._id,
+      products: [],
+    };
+  }
+
+  return wishlist
+    .populate("user", "name email")
+    .populate("products");
+},
+
 
 
 
